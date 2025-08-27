@@ -1,0 +1,13 @@
+#spring.application.name=authservice
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/authdb
+    username: authuser
+    password: secret
+
+# Inicializaci�n de schema/data por Spring (�til en DEV)
+  sql:
+    init:
+      mode: always         # 'always' para forzar inicializaci�n en DB no-embebida
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
